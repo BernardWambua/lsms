@@ -15,11 +15,12 @@ import ListSubheader from '@mui/material/ListSubheader';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useTheme } from '@mui/material/styles';
+import { alpha, useTheme } from '@mui/material/styles';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import MenuIcon from '@mui/icons-material/Menu';
 import { NavLink, matchPath, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from './auth/authContext';
+import Logo from '../brand/Logo';
 
 // Every link once, with the roles that see it. Groups keep this order; links keep their order within a group.
 const LINKS = [
@@ -67,7 +68,9 @@ function isActive(link, pathname) {
   return [link.to, ...(ALSO_ACTIVE[link.to] || [])].some((path) => matchPath({ path, end: false }, pathname));
 }
 
-const ACTIVE_BG = 'rgba(255,255,255,0.15)';
+// Links sit quietly in grey; the current one takes the brand blue.
+const linkSx = (theme) => ({ color: 'text.secondary', '&:hover': { color: 'text.primary', bgcolor: theme.palette.action.hover } });
+const activeSx = (theme) => ({ color: 'primary.main', bgcolor: alpha(theme.palette.primary.main, 0.08) });
 
 function GroupMenu({ label, links, pathname }) {
   const [anchor, setAnchor] = React.useState(null);
@@ -76,13 +79,12 @@ function GroupMenu({ label, links, pathname }) {
   return (
     <>
       <Button
-        color="inherit"
         aria-controls={anchor ? id : undefined}
         aria-haspopup="true"
         aria-expanded={anchor ? 'true' : undefined}
         endIcon={<KeyboardArrowDownIcon />}
         onClick={(event) => setAnchor(event.currentTarget)}
-        sx={active ? { bgcolor: ACTIVE_BG } : undefined}
+        sx={(theme) => ({ ...linkSx(theme), ...(active ? activeSx(theme) : {}) })}
       >
         {label}
       </Button>
@@ -120,6 +122,7 @@ function NavDrawer({ open, onClose, entries, pathname }) {
   return (
     <Drawer open={open} onClose={onClose}>
       <Box sx={{ width: 260 }} role="navigation" aria-label="Main menu">
+        <Box sx={{ px: 2, py: 2 }}><Logo size={28} tagline /></Box>
         {entries.map((entry) => (entry.link ? (
           <List key={entry.link.label} dense>{item(entry.link)}</List>
         ) : (
@@ -150,16 +153,22 @@ export default function Navbar() {
   };
 
   return (
-    <AppBar position="static">
-      <Toolbar sx={{ gap: 1 }}>
+    <AppBar position="sticky">
+      <Toolbar sx={{ gap: 1, minHeight: { xs: 60, md: 64 } }}>
         {narrow && entries.length > 0 && (
-          <IconButton color="inherit" edge="start" aria-label="Open menu" onClick={() => setDrawerOpen(true)}>
+          <IconButton edge="start" aria-label="Open menu" onClick={() => setDrawerOpen(true)}>
             <MenuIcon />
           </IconButton>
         )}
-        <Typography variant="h6" component="div" sx={{ cursor: 'pointer', mr: 2 }} onClick={() => navigate('/')}>
-          LSMS
-        </Typography>
+        <Box
+          component="button"
+          type="button"
+          aria-label="LSMS home"
+          onClick={() => navigate('/')}
+          sx={{ border: 0, bgcolor: 'transparent', p: 0, mr: 2, cursor: 'pointer', display: 'flex', font: 'inherit' }}
+        >
+          <Logo size={30} />
+        </Box>
         <Box sx={{ flexGrow: 1, display: 'flex', gap: 0.5, flexWrap: 'wrap' }}>
           {!narrow && entries.map((entry) => (entry.link ? (
             <Button
@@ -167,8 +176,7 @@ export default function Navbar() {
               component={NavLink}
               to={entry.link.to}
               end={entry.link.to === '/'}
-              color="inherit"
-              sx={{ '&.active': { bgcolor: ACTIVE_BG } }}
+              sx={(theme) => ({ ...linkSx(theme), '&.active': activeSx(theme) })}
             >
               {entry.link.label}
             </Button>
@@ -178,12 +186,12 @@ export default function Navbar() {
         </Box>
         {user ? (
           <>
-            {!narrow && <Typography variant="body1">{user.username}</Typography>}
-            <Chip size="small" label={ROLE_LABELS[role]} sx={{ bgcolor: 'rgba(255,255,255,0.2)', color: 'inherit' }} />
-            <Button color="inherit" onClick={handleLogout}>Logout</Button>
+            {!narrow && <Typography variant="body2" fontWeight={500}>{user.username}</Typography>}
+            <Chip size="small" label={ROLE_LABELS[role]} color="secondary" variant="outlined" />
+            <Button variant="outlined" size="small" onClick={handleLogout}>Logout</Button>
           </>
         ) : (
-          <Button color="inherit" onClick={() => navigate('/login')}>Login</Button>
+          <Button variant="contained" onClick={() => navigate('/login')}>Login</Button>
         )}
       </Toolbar>
       {narrow && <NavDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} entries={entries} pathname={pathname} />}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" width="220" height="48" role="img" aria-label="LSMS: Skills and Training Needs">
+  <g transform="translate(4 4)">
+    <rect x="4" y="22" width="8" height="14" rx="2" fill="#FFFFFF" fill-opacity="0.55"/>
+    <rect x="16" y="14" width="8" height="22" rx="2" fill="#FFFFFF"/>
+    <rect x="28" y="4" width="8" height="32" rx="2" fill="#5EEAD4"/>
+  </g>
+  <text x="54" y="27" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="1" fill="#FFFFFF">LSMS</text>
+  <text x="55" y="41" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.6" fill="#CBD5E1">SKILLS &amp; TRAINING NEEDS</text>
+</svg>

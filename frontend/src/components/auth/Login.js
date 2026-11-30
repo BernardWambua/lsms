@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Box, Button, TextField, Typography, Paper } from '@mui/material';
 import { useAuth } from './authContext';
+import Logo from '../../brand/Logo';
 
 function Login() {
   const [username, setUsername] = useState('');
@@ -25,9 +26,15 @@ function Login() {
 
   return (
     <Box display="flex" alignItems="center" justifyContent="center" minHeight="80vh">
-      <Paper elevation={3} sx={{ p: 4, width: 350 }}>
-        <Typography variant="h5" component="h1" gutterBottom align="center">
+      <Paper elevation={3} sx={{ p: 4, width: '100%', maxWidth: 400, borderTop: 4, borderTopColor: 'primary.main' }}>
+        <Box display="flex" justifyContent="center" mb={3}>
+          <Logo size={40} tagline />
+        </Box>
+        <Typography variant="h5" component="h1" align="center">
           Login
+        </Typography>
+        <Typography variant="body2" color="text.secondary" align="center" mb={1}>
+          Sign in with the account your organisation set up for you.
         </Typography>
         <Box component="form" onSubmit={handleSubmit}>
           <TextField
@@ -55,6 +62,7 @@ function Login() {
             variant="contained"
             color="primary"
             fullWidth
+            size="large"
             sx={{ mt: 2 }}
           >
             Login

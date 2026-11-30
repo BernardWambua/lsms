@@ -30,6 +30,7 @@ beforeEach(() => {
 test('shows the welcome page with login, and no public sign up, to logged-out visitors', () => {
   render(<App />);
   expect(screen.getByText(/welcome to lsms/i)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'LSMS home' })).toBeInTheDocument();
   expect(screen.getAllByRole('button', { name: /login/i }).length).toBeGreaterThan(0);
   expect(screen.queryByRole('button', { name: /sign up/i })).not.toBeInTheDocument();
 });
@@ -420,8 +421,8 @@ test('the navbar groups admin links into menus and marks the active group', asyn
   const organisation = await screen.findByRole('button', { name: 'Organisation' });
   ['Skills', 'Training', 'Reports', 'Admin'].forEach((name) => expect(screen.getByRole('button', { name })).toBeInTheDocument());
   expect(screen.queryByRole('link', { name: 'People' })).not.toBeInTheDocument();
-  expect(organisation).toHaveStyle({ backgroundColor: 'rgba(255,255,255,0.15)' });
-  expect(screen.getByRole('button', { name: 'Skills' })).not.toHaveStyle({ backgroundColor: 'rgba(255,255,255,0.15)' });
+  expect(organisation).toHaveStyle({ backgroundColor: 'rgba(29, 78, 216, 0.08)' });
+  expect(screen.getByRole('button', { name: 'Skills' })).not.toHaveStyle({ backgroundColor: 'rgba(29, 78, 216, 0.08)' });
 
   fireEvent.click(organisation);
   const menu = await screen.findByRole('menu');
