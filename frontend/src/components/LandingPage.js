@@ -19,17 +19,17 @@ export default function LandingPage() {
   return (
     <Box>
       <Box sx={{ maxWidth: 900, mx: 'auto', textAlign: 'center', mb: 6 }}>
-        <Typography variant="h3" fontWeight="bold" gutterBottom>
+        <Typography variant="h4" component="h1" gutterBottom>
           Welcome{user?.first_name ? `, ${user.first_name}` : ''}
         </Typography>
         <Typography variant="h6" color="text.secondary">
-          Unlock potential, bridge skill gaps, and drive growth with Learning & Skill Management.
+          See where your skills stand against your role, and the training planned to close the gaps.
         </Typography>
       </Box>
       <Grid container spacing={3} justifyContent="center">
         {SECTIONS.filter((section) => !section.roles || section.roles.includes(role)).map((section) => (
           <Grid key={section.to} size={{ xs: 12, md: 4 }}>
-            <Paper elevation={2} sx={{ p: 3, height: '100%' }}>
+            <Paper elevation={1} sx={{ p: 3, height: '100%' }}>
               <Typography variant="h6" fontWeight="bold" gutterBottom>{section.title}</Typography>
               <Typography color="text.secondary" mb={2}>{section.text}</Typography>
               <Button onClick={() => navigate(section.to)}>Open</Button>

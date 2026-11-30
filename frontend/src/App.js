@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Box, CircularProgress, Container, CssBaseline } from "@mui/material";
-import { ThemeProvider, createTheme } from "@mui/material/styles";
+import { ThemeProvider } from "@mui/material/styles";
 import Navbar from "./components/Navbar";
 import { AuthProvider, useAuth } from "./components/auth/authContext";
 import RequireRole from "./components/auth/RequireRole";
@@ -30,16 +30,11 @@ import ImportPage from "./components/imports/ImportPage";
 import ClassificationPage from "./components/admin/ClassificationPage";
 import { jobRoles, ORG_UNITS, QUESTIONNAIRES, skills } from "./components/structure/resources";
 import { useTerms } from "./utils/terms";
+import theme from "./brand/theme";
 
 const TENANT_ROLES = ['admin', 'manager', 'employee'];
 const REVIEWERS = ['admin', 'manager'];
 
-const theme = createTheme({
-  palette: {
-    mode: 'light',
-    background: { default: '#f5f6fa' },
-  },
-});
 
 // Each role lands somewhere different.
 function Home() {

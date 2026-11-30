@@ -6,8 +6,8 @@ export default function StatCard({ label, value, to, suffix }) {
   const navigate = useNavigate();
   const content = (
     <CardContent>
-      <Typography variant="h4" fontWeight="bold">{value === null || value === undefined ? '—' : `${value}${suffix || ''}`}</Typography>
-      <Typography color="text.secondary">{label}</Typography>
+      <Typography variant="h4" fontWeight={700} color="primary.dark">{value === null || value === undefined ? '—' : `${value}${suffix || ''}`}</Typography>
+      <Typography variant="body2" color="text.secondary" fontWeight={500}>{label}</Typography>
     </CardContent>
   );
   return (

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Box, Button, TextField, Typography, Paper, CircularProgress } from '@mui/material';
+import Logo from '../../brand/Logo';
 import api from '../../api';
 import { errorMessage } from '../../utils/errors';
 
@@ -37,7 +38,8 @@ function AcceptInvite() {
 
   return (
     <Box display="flex" alignItems="center" justifyContent="center" minHeight="80vh">
-      <Paper elevation={3} sx={{ p: 4, width: 380 }}>
+      <Paper elevation={3} sx={{ p: 4, width: '100%', maxWidth: 420, borderTop: 4, borderTopColor: 'primary.main' }}>
+        <Box display="flex" justifyContent="center" mb={3}><Logo size={40} tagline /></Box>
         <Typography variant="h5" gutterBottom align="center">Join your organisation</Typography>
         {!invitation && !loadError && <Box textAlign="center"><CircularProgress /></Box>}
         {loadError && <Typography color="error">{loadError}</Typography>}

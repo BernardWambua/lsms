@@ -20,6 +20,7 @@ from decimal import Decimal
 from django.db import transaction
 from django.utils import timezone
 
+from . import branding
 from .models import QUARTERS, EmployeeSkillRating, TrainingNomination, TrainingProgramme
 from .tna_report import LEVEL_NAMES, PRIORITY_NAMES, skill_need
 
@@ -332,10 +333,10 @@ def render_pdf(data, rows):
     body = ParagraphStyle('body', parent=styles['BodyText'], fontSize=9.5, leading=13)
     cell = ParagraphStyle('cell', parent=body, fontSize=8, leading=10)
     head_cell = ParagraphStyle('head', parent=cell, fontName='Helvetica-Bold', textColor=colors.white)
-    h1 = ParagraphStyle('h1', parent=styles['Title'], fontSize=18, spaceAfter=4)
-    h2 = ParagraphStyle('h2', parent=styles['Heading2'], fontSize=13, spaceBefore=10, spaceAfter=4)
+    h1 = ParagraphStyle('h1', parent=styles['Title'], fontSize=18, spaceAfter=4, textColor=colors.HexColor(branding.INK))
+    h2 = ParagraphStyle('h2', parent=styles['Heading2'], fontSize=13, spaceBefore=10, spaceAfter=4, textColor=colors.HexColor(branding.PRIMARY))
     sub = ParagraphStyle('sub', parent=body, alignment=1, textColor=colors.HexColor('#444444'))
-    navy = colors.HexColor('#1f3a5f')
+    navy = colors.HexColor(branding.PRIMARY)
 
     def esc(value):
         return str(value).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
@@ -347,8 +348,8 @@ def render_pdf(data, rows):
                   colWidths=widths, repeatRows=1, hAlign='LEFT')
         t.setStyle(TableStyle([
             ('BACKGROUND', (0, 0), (-1, 0), navy),
-            ('GRID', (0, 0), (-1, -1), 0.4, colors.HexColor('#b8c2cc')),
-            ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor('#f2f5f8')]),
+            ('GRID', (0, 0), (-1, -1), 0.4, colors.HexColor(branding.BORDER)),
+            ('ROWBACKGROUNDS', (0, 1), (-1, -1), [colors.white, colors.HexColor(branding.BAND)]),
             ('VALIGN', (0, 0), (-1, -1), 'TOP'),
             ('TOPPADDING', (0, 0), (-1, -1), 3),
             ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
@@ -366,6 +367,7 @@ def render_pdf(data, rows):
         canvas.drawString(15 * mm, 9 * mm, f"{institution} · Annual Training Plan {data['period']}")
         canvas.drawRightString(pagesize[0] - 15 * mm, 9 * mm, f'Page {doc.page}')
         canvas.restoreState()
+        branding.draw_footer_brand(canvas, pagesize[0], 15 * mm, 9 * mm)
 
     s = data['summary']
     over = s['balance'] is not None and s['balance'] < 0
@@ -418,7 +420,7 @@ def render_xlsx(data, rows):
     from openpyxl.utils import get_column_letter
 
     header_font = Font(bold=True, color='FFFFFF')
-    header_fill = PatternFill('solid', fgColor='1F3A5F')
+    header_fill = PatternFill('solid', fgColor=branding.XLSX_HEADER_FILL)
     wrap = Alignment(wrap_text=True, vertical='top')
     kes_format = '#,##0.00'
 
