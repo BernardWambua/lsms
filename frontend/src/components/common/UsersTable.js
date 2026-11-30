@@ -22,7 +22,8 @@ function formatDate(value) {
 }
 
 // People in one organisation. Admins (and super admins) can change roles,
-// deactivate and remove people, but never their own account.
+// deactivate and remove people, but never their own account (their own job
+// role they can still set).
 export default function UsersTable({ tenantId, canManage }) {
   const { user: me } = useAuth();
   const terms = useTerms();
@@ -110,7 +111,7 @@ export default function UsersTable({ tenantId, canManage }) {
                     ) : ROLES.find((r) => r.value === u.role)?.label}
                   </TableCell>
                   <TableCell>
-                    {editable ? (
+                    {canManage ? (
                       <TextField
                         select size="small" variant="standard" value={u.job_role || ''}
                         onChange={(e) => update(u, { job_role: e.target.value || null })}

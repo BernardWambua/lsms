@@ -445,6 +445,15 @@ class UserEndpointTests(TenantTestCase):
         self.assertEqual(self.client.delete(f'/api/users/{self.admin_a.pk}/').status_code, 403)
         self.assertEqual(self.client.patch(f'/api/users/{self.admin_a.pk}/', {'first_name': 'Ada'}).status_code, 200)
 
+    def test_admin_can_set_their_own_job_role(self):
+        job_role = JobRole.objects.create(tenant=self.tenant_a, title='HR Lead')
+        self.login(self.admin_a)
+        response = self.client.patch(f'/api/users/{self.admin_a.pk}/', {'job_role': str(job_role.pk)})
+        self.assertEqual(response.status_code, 200, response.content)
+        self.admin_a.refresh_from_db()
+        self.assertEqual(self.admin_a.job_role, job_role)
+        self.assertEqual(self.client.patch(f'/api/users/{self.admin_a.pk}/', {'role': 'manager'}).status_code, 403)
+
 
 class SuperAdminTests(TenantTestCase):
     def setUp(self):
