@@ -431,6 +431,20 @@ test('the navbar groups admin links into menus and marks the active group', asyn
   expect(window.location.pathname).toBe('/people');
 });
 
+test('admins can set their own job role on the People page but not their own role', async () => {
+  window.history.pushState({}, '', '/people');
+  loggedInAs(ADMIN, { '/users/': [ADMIN, EMPLOYEE], '/job-roles/': [{ id: 'r1', title: 'Data Officer' }] });
+  render(<App />);
+  const ownJobRole = await screen.findByRole('combobox', { name: `Job role for ${ADMIN.username}` });
+  const ownRow = ownJobRole.closest('tr');
+  expect(within(ownRow).getAllByRole('combobox')).toEqual([ownJobRole]);
+  expect(within(ownRow).getByText('Admin')).toBeInTheDocument();
+  expect(within(ownRow).getByRole('checkbox')).toBeDisabled();
+  expect(within(ownRow).queryByRole('button', { name: 'Remove' })).not.toBeInTheDocument();
+  const otherRow = screen.getByRole('combobox', { name: `Job role for ${EMPLOYEE.username}` }).closest('tr');
+  expect(within(otherRow).getAllByRole('combobox')).toHaveLength(2);
+});
+
 test('employees only see the menu groups that have links for them', async () => {
   loggedInAs(EMPLOYEE);
   render(<App />);
